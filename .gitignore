@@ -7,6 +7,7 @@ desktop_app/.gallery_sync/
 desktop_app/__pycache__/
 desktop_app/*.pyc
 desktop_app/config.local.json
+desktop_app/.metadata.json
 desktop_app/*.log
 __pycache__/
 *.pyc
