@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#2a0d12"/>
+      <stop offset="100%" stop-color="#0d070a"/>
+    </radialGradient>
+    <linearGradient id="petal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff4d5a"/>
+      <stop offset="100%" stop-color="#b91c1c"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <g transform="translate(32 32)">
+    <circle cx="0" cy="-12" r="9.5" fill="url(#petal)"/>
+    <circle cx="11.4" cy="-3.7" r="9.5" fill="url(#petal)"/>
+    <circle cx="7.1" cy="9.7" r="9.5" fill="url(#petal)"/>
+    <circle cx="-7.1" cy="9.7" r="9.5" fill="url(#petal)"/>
+    <circle cx="-11.4" cy="-3.7" r="9.5" fill="url(#petal)"/>
+    <circle cx="0" cy="0" r="6.2" fill="#fbbf24"/>
+    <circle cx="0" cy="0" r="3.2" fill="#2a0d12"/>
+    <circle cx="0" cy="-5" r="1.2" fill="#fef3c7"/>
+    <circle cx="4.8" cy="-1.5" r="1.2" fill="#fef3c7"/>
+    <circle cx="3" cy="4.1" r="1.2" fill="#fef3c7"/>
+    <circle cx="-3" cy="4.1" r="1.2" fill="#fef3c7"/>
+    <circle cx="-4.8" cy="-1.5" r="1.2" fill="#fef3c7"/>
+  </g>
+</svg>

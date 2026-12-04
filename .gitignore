@@ -1,0 +1,15 @@
+# Local Hu Tao images (synced automatically to `gallery-data` branch by the desktop app)
+HutaoImages/
+
+# Desktop app Python virtual environment & runtime files
+desktop_app/.venv/
+desktop_app/.gallery_sync/
+desktop_app/__pycache__/
+desktop_app/*.pyc
+desktop_app/config.local.json
+desktop_app/*.log
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
