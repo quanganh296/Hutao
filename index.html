@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hu Tao Gallery — Kho Lưu Trữ Ảnh Vãng Sinh Đường</title>
+  <meta name="description" content="Kho lưu trữ ảnh Hu Tao tự động đồng bộ trực tiếp từ HutaoImages với giao diện Vãng Sinh Đường." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Floating Plum Blossoms Canvas -->
+  <canvas id="blossomCanvas" class="blossom-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Radial Glows -->
+  <div class="ambient-glow ambient-glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-2" aria-hidden="true"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand" id="brandHome">
+        <span class="brand-emblem" aria-hidden="true">
+          <!-- Custom Hu Tao Plum Blossom + Ghost Emblem -->
+          <svg viewBox="0 0 48 48" width="38" height="38">
+            <defs>
+              <linearGradient id="brandPetal" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ff5a67" />
+                <stop offset="100%" stop-color="#b91c1c" />
+              </linearGradient>
+            </defs>
+            <g transform="translate(24 24)">
+              <circle cx="0" cy="-9.5" r="7.4" fill="url(#brandPetal)" />
+              <circle cx="9" cy="-2.9" r="7.4" fill="url(#brandPetal)" />
+              <circle cx="5.6" cy="7.7" r="7.4" fill="url(#brandPetal)" />
+              <circle cx="-5.6" cy="7.7" r="7.4" fill="url(#brandPetal)" />
+              <circle cx="-9" cy="-2.9" r="7.4" fill="url(#brandPetal)" />
+              <circle cx="0" cy="0" r="4.8" fill="#fbbf24" />
+              <circle cx="0" cy="0" r="2.3" fill="#180a0e" />
+            </g>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1>Hu Tao <span class="brand-accent">Archive</span></h1>
+          <span class="brand-subtitle">Vãng Sinh Đường • Đường Chủ Đời Thứ 77</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <div class="sync-pill" id="syncPill" title="Tự động kiểm tra ảnh mới mỗi 20 giây">
+          <span class="sync-dot" id="syncDot"></span>
+          <span class="sync-label" id="syncLabel">Đang đồng bộ...</span>
+        </div>
+
+        <button class="icon-btn" id="btnRefresh" title="Làm mới danh sách ảnh ngay (R)" aria-label="Làm mới">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+            <path d="M16 16h5v5" />
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="btnRandom" title="Xem một bức ảnh Hu Tao ngẫu nhiên" aria-label="Ảnh ngẫu nhiên">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m18 14 4 4-4 4" />
+            <path d="m18 2 4 4-4 4" />
+            <path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22" />
+            <path d="M2 6h1.972a4 4 0 0 1 3.6 2.2" />
+            <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45" />
+          </svg>
+        </button>
+
+        <button class="icon-btn active" id="btnEffects" title="Bật / tắt cánh hoa mai bay" aria-label="Hiệu ứng cánh hoa">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a3 3 0 0 0-3 3c0 1.66 3 5 3 5s3-3.34 3-5a3 3 0 0 0-3-3Z" />
+            <path d="M12 21a3 3 0 0 0 3-3c0-1.66-3-5-3-5s-3 3.34-3 5a3 3 0 0 0 3 3Z" />
+            <path d="M3 12a3 3 0 0 0 3 3c1.66 0 5-3 5-3s-3.34-3-5-3a3 3 0 0 0-3 3Z" />
+            <path d="M21 12a3 3 0 0 0-3-3c-1.66 0-5 3-5 3s3.34 3 5 3a3 3 0 0 0 3-3Z" />
+          </svg>
+        </button>
+
+        <button class="btn-ghost" id="btnGuide">
+          <span class="white-dot-preview" aria-hidden="true"></span>
+          <span>App Dấu Chấm</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="main-container">
+    <!-- Compact Hero / Stats Banner -->
+    <section class="hero-bar">
+      <div class="hero-copy">
+        <div class="hero-tag">
+          <span class="ghost-mini" aria-hidden="true">👻</span>
+          <span>Tự động đồng bộ từ <code id="folderTag">HutaoImages</code></span>
+        </div>
+        <h2>Bộ Sưu Tập Ảnh <span class="text-gradient">Hu Tao</span></h2>
+        <p class="hero-quote" id="heroQuote">“Bướm đỏ bay lượn giữa ánh trăng — lưu giữ từng khoảnh khắc tuyệt đẹp của Đường chủ.”</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-value" id="statCount">0</span>
+          <span class="stat-label">Tổng số ảnh</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="statFavs">0</span>
+          <span class="stat-label">Yêu thích</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="statSize">0 MB</span>
+          <span class="stat-label">Dung lượng</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value stat-time" id="statUpdated">—</span>
+          <span class="stat-label">Cập nhật gần nhất</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toolbar: Search, Filters, Sort, Layout -->
+    <section class="toolbar" aria-label="Bộ lọc và tìm kiếm ảnh">
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input type="search" id="searchInput" placeholder="Tìm theo tên ảnh, ngày lưu, kích thước..." autocomplete="off" />
+      </div>
+
+      <div class="filter-pills" role="tablist" aria-label="Lọc ảnh">
+        <button class="pill active" data-filter="all" role="tab" aria-selected="true">Tất cả</button>
+        <button class="pill" data-filter="favorites" role="tab" aria-selected="false">❤️ Yêu thích</button>
+        <button class="pill" data-filter="portrait" role="tab" aria-selected="false">📱 Ảnh dọc</button>
+        <button class="pill" data-filter="landscape" role="tab" aria-selected="false">🖥️ Ảnh ngang</button>
+        <button class="pill" data-filter="square" role="tab" aria-selected="false">⬛ Vuông</button>
+      </div>
+
+      <div class="toolbar-right">
+        <select id="sortSelect" class="sort-select" aria-label="Sắp xếp">
+          <option value="newest">Mới nhất trước</option>
+          <option value="oldest">Cũ nhất trước</option>
+          <option value="resolution">Độ phân giải cao nhất</option>
+          <option value="size">Dung lượng lớn nhất</option>
+          <option value="random">Xáo trộn ngẫu nhiên</option>
+        </select>
+
+        <div class="layout-toggle" role="group" aria-label="Kiểu hiển thị">
+          <button class="layout-btn active" data-layout="masonry" title="Masonry (giữ nguyên tỉ lệ ảnh)">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="11" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+              <rect x="3" y="18" width="7" height="3" rx="1" />
+            </svg>
+          </button>
+          <button class="layout-btn" data-layout="grid" title="Lưới đều">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Loading Skeleton -->
+    <section id="loadingState" class="loading-state">
+      <div class="boo-loader" aria-hidden="true">
+        <svg viewBox="0 0 80 80" width="72" height="72">
+          <path d="M40 12c-15 0-25 11-25 27v21c0 3 3.5 4.5 6 2.5l5-4c2-1.5 4.5-1.5 6.5 0l4.5 3.5c1.8 1.4 4.2 1.4 6 0l4.5-3.5c2-1.5 4.5-1.5 6.5 0l5 4c2.5 2 6 .5 6-2.5V39c0-16-10-27-25-27Z" fill="#faf5f0" />
+          <ellipse cx="31" cy="36" rx="3.4" ry="4.4" fill="#180a0e" />
+          <ellipse cx="49" cy="36" rx="3.4" ry="4.4" fill="#180a0e" />
+          <circle cx="32" cy="34.5" r="1.1" fill="#ffffff" />
+          <circle cx="50" cy="34.5" r="1.1" fill="#ffffff" />
+          <ellipse cx="24" cy="42" rx="3.5" ry="2" fill="#f87171" opacity="0.6" />
+          <ellipse cx="56" cy="42" rx="3.5" ry="2" fill="#f87171" opacity="0.6" />
+          <path d="M35 44c2.5 3 7.5 3 10 0" fill="none" stroke="#180a0e" stroke-width="2.4" stroke-linecap="round" />
+        </svg>
+      </div>
+      <p>Đang kết nối kho ảnh Hu Tao trên GitHub...</p>
+    </section>
+
+    <!-- Empty State -->
+    <section id="emptyState" class="empty-state hidden">
+      <div class="empty-ghost" aria-hidden="true">
+        <svg viewBox="0 0 120 120" width="110" height="110">
+          <defs>
+            <radialGradient id="ghostAura" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ef4444" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#ef4444" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <circle cx="60" cy="60" r="54" fill="url(#ghostAura)" />
+          <path d="M60 22c-20 0-33 14-33 35v28c0 4 4.5 6 8 3.2l6.5-5.2c2.5-2 6-2 8.5 0l6 4.6c2.4 1.8 5.6 1.8 8 0l6-4.6c2.5-2 6-2 8.5 0l6.5 5.2c3.5 2.8 8 .8 8-3.2V57c0-21-13-35-33-35Z" fill="#fff7ed" />
+          <ellipse cx="48" cy="54" rx="4.5" ry="5.5" fill="#1c0d12" />
+          <ellipse cx="72" cy="54" rx="4.5" ry="5.5" fill="#1c0d12" />
+          <circle cx="49.5" cy="52" r="1.5" fill="#fff" />
+          <circle cx="73.5" cy="52" r="1.5" fill="#fff" />
+          <ellipse cx="38" cy="62" rx="4.8" ry="2.6" fill="#fb7185" opacity="0.65" />
+          <ellipse cx="82" cy="62" rx="4.8" ry="2.6" fill="#fb7185" opacity="0.65" />
+          <path d="M53 65c3.5 4 10.5 4 14 0" fill="none" stroke="#1c0d12" stroke-width="3" stroke-linecap="round" />
+        </svg>
+      </div>
+      <h3 id="emptyTitle">Chưa có ảnh Hu Tao nào trong kho!</h3>
+      <p id="emptyDesc">Mở ứng dụng <strong>HutaoDot</strong> trên máy tính, kéo <strong>dấu chấm trắng</strong> vào bất kỳ bức ảnh nào và bấm <strong>chuột phải</strong> — ảnh sẽ tự động lưu vào <code>D:\PrivateApp\Hutao\HutaoImages</code> và xuất hiện ngay tại đây!</p>
+      <div class="empty-steps">
+        <div class="step-chip"><span>1</span> Mở <code>HutaoDot.vbs</code></div>
+        <div class="step-chip"><span>2</span> Kéo dấu chấm trắng vào ảnh</div>
+        <div class="step-chip"><span>3</span> Chuột phải → Tự tải &amp; lên Web!</div>
+      </div>
+    </section>
+
+    <!-- Gallery Container -->
+    <section id="gallery" class="gallery layout-masonry" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>🌸 Hu Tao Archive • Powered by GitHub Pages &amp; HutaoDot Desktop Auto-Sync</span>
+      <div class="footer-links">
+        <a href="https://github.com/quanganh296/Hutao" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+        <button class="link-btn" id="btnSettings">Cấu hình nguồn</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Lightbox Modal -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <div class="lightbox-backdrop" id="lbBackdrop"></div>
+
+    <div class="lightbox-topbar">
+      <div class="lb-counter" id="lbCounter">1 / 1</div>
+      <div class="lb-actions">
+        <button class="lb-btn" id="lbSlideshow" title="Trình chiếu (Space)">▶ Trình chiếu</button>
+        <button class="lb-btn" id="lbZoomOut" title="Thu nhỏ (-)">−</button>
+        <span class="lb-zoom-label" id="lbZoomLabel">100%</span>
+        <button class="lb-btn" id="lbZoomIn" title="Phóng to (+)">+</button>
+        <button class="lb-btn" id="lbZoomReset" title="Về kích thước gốc (0)">1:1</button>
+        <button class="lb-btn" id="lbFav" title="Yêu thích (F)">♡</button>
+        <button class="lb-btn" id="lbCopy" title="Sao chép đường dẫn ảnh">🔗 Copy link</button>
+        <button class="lb-btn lb-btn-primary" id="lbDownload" title="Tải ảnh gốc (D)">⬇ Tải ảnh gốc</button>
+        <button class="lb-btn lb-btn-close" id="lbClose" title="Đóng (Esc)">✕</button>
+      </div>
+    </div>
+
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Ảnh trước">‹</button>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Ảnh tiếp theo">›</button>
+
+    <div class="lightbox-stage" id="lbStage">
+      <div class="lb-spinner" id="lbSpinner"></div>
+      <img id="lbImage" class="lb-image" alt="Ảnh Hu Tao" draggable="false" />
+    </div>
+
+    <div class="lightbox-footer">
+      <div class="lb-meta">
+        <strong id="lbFilename">—</strong>
+        <span id="lbDetails">—</span>
+      </div>
+      <a id="lbSourceLink" class="lb-source hidden" target="_blank" rel="noopener noreferrer">Nguồn ảnh ↗</a>
+    </div>
+  </div>
+
+  <!-- Desktop App Guide Modal -->
+  <div id="guideModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="modal-backdrop" data-close-modal="guideModal"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="guideTitle">✨ Hướng dẫn App Desktop "Dấu Chấm Trắng"</h3>
+        <button class="modal-close" data-close-modal="guideModal" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="guide-hero">
+          <div class="guide-dot-demo">
+            <span class="demo-dot"></span>
+          </div>
+          <div>
+            <h4>HutaoDot — Lưu &amp; Đồng Bộ Tự Động</h4>
+            <p>Không cần tải thủ công, không cần mở terminal, không cần <code>git push</code> mỗi lần lưu ảnh mới!</p>
+          </div>
+        </div>
+        <ol class="guide-list">
+          <li><strong>Mở ứng dụng:</strong> Nhấp đúp file <code>HutaoDot.vbs</code> (hoặc <code>HutaoDot.bat</code>) trong thư mục <code>D:\PrivateApp\Hutao</code>. Một <strong>dấu chấm trắng</strong> nổi sẽ hiện ra trên màn hình.</li>
+          <li><strong>Di chuyển bằng chuột:</strong> Giữ chuột trái vào dấu chấm trắng và kéo nó đặt lên <em>bất kỳ bức ảnh nào</em> (trên Chrome, Edge, Firefox, Pixiv, Pinterest, X/Twitter, Discord, Windows Explorer...).</li>
+          <li><strong>Bấm chuột phải vào dấu chấm trắng:</strong> Menu tải nhanh hiện ra (hoặc bật <em>Chế độ tải ngay 1-click</em> để vừa chuột phải là tải luôn!). Ảnh chất lượng gốc sẽ tự động lưu vào <code>D:\PrivateApp\Hutao\HutaoImages</code>.</li>
+          <li><strong>Tự động lên Web:</strong> Ngay khi có ảnh mới trong <code>HutaoImages</code>, app tự tạo thumbnail và đẩy lên nhánh dữ liệu <code>gallery-data</code> ở chế độ nền — trang web này sẽ tự hiện ảnh mới sau vài giây!</li>
+        </ol>
+        <div class="guide-tip">
+          💡 <strong>Mẹo:</strong> Nếu ảnh nằm trong game, video hoặc trang chống lưu, app sẽ tự động mở khung chụp vùng ảnh gọn nhẹ để bạn vẫn lưu được ngay!
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Advanced Source Settings Modal -->
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-backdrop" data-close-modal="settingsModal"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="settingsTitle">⚙️ Cấu hình nguồn đồng bộ</h3>
+        <button class="modal-close" data-close-modal="settingsModal" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="form-field">
+          <span>GitHub Repository (owner/repo)</span>
+          <input type="text" id="cfgRepo" value="quanganh296/Hutao" />
+        </label>
+        <label class="form-field">
+          <span>Nhánh dữ liệu ảnh (Branch)</span>
+          <input type="text" id="cfgBranch" value="gallery-data" />
+        </label>
+        <label class="form-field">
+          <span>GitHub Token (Tuỳ chọn — giúp tăng giới hạn API từ 60 lên 5.000 lượt/giờ)</span>
+          <input type="password" id="cfgToken" placeholder="ghp_... (để trống vẫn hoạt động bình thường)" />
+        </label>
+        <div class="modal-actions">
+          <button class="btn-secondary" id="cfgReset">Khôi phục mặc định</button>
+          <button class="btn-primary" id="cfgSave">Lưu &amp; Tải lại</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
