@@ -1,10 +1,23 @@
 {
   "version": 1,
-  "updated_at": "2026-12-04T21:59:50+07:00",
+  "updated_at": "2026-12-04T22:00:29+07:00",
   "repo": "quanganh296/Hutao",
   "branch": "gallery-data",
-  "count": 5,
+  "count": 6,
   "images": [
+    {
+      "id": "ee39f126e66196da",
+      "filename": "hutao_20261204_220029_ee39f1.jpg",
+      "path": "images/hutao_20261204_220029_ee39f1.jpg",
+      "thumb": "thumbs/hutao_20261204_220029_ee39f1_ee39f1.webp",
+      "width": 1200,
+      "height": 848,
+      "size": 167098,
+      "sha256": "ee39f126e66196dab15bb7978cd60a87f2a32a89c4495c05ab4238850b075130",
+      "added_at": "2026-12-04T22:00:29+07:00",
+      "source_url": "https://i.pinimg.com/1200x/33/06/9e/33069e4bc44f2f93b3bba2db50c7134b.jpg",
+      "dominant_color": "#3e2a23"
+    },
     {
       "id": "7af32f463c5495d1",
       "filename": "hutao_20261204_215950_7af32f.jpg",
